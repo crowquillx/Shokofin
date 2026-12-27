@@ -27,7 +27,7 @@ jobs:
 
       - name: Get Current Version
         id: release_info
-        uses: revam/gh-action-get-tag-and-version@v1
+        uses: revam/gh-action-get-tag-and-version@1c4f00441124d7cde1782e7df34ae8df51abe33f # v1
         with:
           branch: false
           prefix: "v"
@@ -101,7 +101,7 @@ jobs:
           git reset;
 
       - name: Update Release
-        uses: svenstaro/upload-release-action@v2
+        uses: svenstaro/upload-release-action@29e53e917877a24fad85510ded594ab3c9ca12de # v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           file: ./artifacts/shoko_*.zip
@@ -109,7 +109,7 @@ jobs:
           file_glob: true
 
       - name: Update Stable Manifest
-        uses: stefanzweifel/git-auto-commit-action@v4
+        uses: stefanzweifel/git-auto-commit-action@3ea6ae190baf489ba007f7c92608f33ce20ef04a # v4
         with:
           branch: metadata
           commit_message: "misc: update stable manifest"
