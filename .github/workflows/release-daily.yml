@@ -32,7 +32,7 @@ jobs:
 
       - name: Get Previous Version
         id: previous_release_info
-        uses: revam/gh-action-get-tag-and-version@v1
+        uses: revam/gh-action-get-tag-and-version@1c4f00441124d7cde1782e7df34ae8df51abe33f # v1
         with:
           branch: false
           prefix: "v"
@@ -42,7 +42,7 @@ jobs:
 
       - name: Get Current Version
         id: release_info
-        uses: revam/gh-action-get-tag-and-version@v1
+        uses: revam/gh-action-get-tag-and-version@1c4f00441124d7cde1782e7df34ae8df51abe33f # v1
         with:
           branch: false
           increment: suffix
@@ -144,7 +144,7 @@ jobs:
           git reset;
 
       - name: Create Pre-Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           files: ./artifacts/shoko_*.zip
           name: "Shokofin Dev ${{ needs.current_info.outputs.version }}"
@@ -161,7 +161,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Update Dev Manifest
-        uses: stefanzweifel/git-auto-commit-action@v4
+        uses: stefanzweifel/git-auto-commit-action@3ea6ae190baf489ba007f7c92608f33ce20ef04a # v4
         with:
           branch: metadata
           commit_message: "misc: update dev manifest"
